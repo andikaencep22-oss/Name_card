@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Hamdi Web</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    body {
+      background: #000;
+      color: white;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+<audio id="clickSound" src="click.mp3"></audio>
+
+    .container {
+      text-align: center;
+      width: 90%;
+      max-width: 400px;
+    }
+
+    /* JUDUL */
+    .title {
+      font-size: 66px;
+      font-weight: bold;
+      margin-bottom: 30px;
+      text-shadow: 0 0 15px rgba(255,255,255,0.6);
+    }
+
+    /* CARD */
+    .card {
+      background: #0a0a0a;
+      border-radius: 25px;
+      padding: 40px 20px;
+      box-shadow: 0 0 30px rgba(255,255,255,0.08);
+      position: relative;
+    }
+
+    /* TEKS KLIK */
+    .click-text {
+      font-size: 40px;
+      font-weight: bold;
+      cursor: pointer;
+      text-shadow: 0 0 15px rgba(255,255,255,0.7);
+      transition: transform 0.3s ease;
+    }
+
+    .click-text:hover {
+      transform: scale(1.05);
+    }
+
+    /* TEKS MUNCUL */
+    .hidden-text {
+      position: fixed;
+      top: 80%;
+      left: 50%;
+      transform: translate(-50%, -60%);
+      font-size: 30px;
+      font-weight: bold;
+      text-align: center;
+      opacity: 0;
+      pointer-events: none;
+      text-shadow: 0 0 20px rgba(255,255,255,0.9);
+    }
+
+    .hidden-text.show {
+      animation: dropFade 0.8s ease forwards;
+    }
+
+    /* ANIMASI */
+    @keyframes dropFade {
+      0% {
+        opacity: 0;
+        transform: translate(-50%, -80%);
+      }
+      100% {
+        opacity: 1;
+        transform: translate(-50%, -50%);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <div class="title">HAMDI WEB</div>
+
+    <div class="card">
+      <div class="click-text" id="trigger">
+        COBA CLICK<br>DISINI
+      </div>
+    </div>
+  </div>
+
+  <div class="hidden-text" id="message">
+    INILAH KEINGINAN<br>MENGODING SEBENARNYA
+  </div>
+
+  <script>
+    const trigger = document.getElementById("trigger");
+    const message = document.getElementById("message");
+
+    trigger.addEventListener("click", () => {
+      message.classList.remove("show");
+      void message.offsetWidth; // reset animasi
+      message.classList.add("show");
+    });
+  </script>
+
+</body>
+</html>
